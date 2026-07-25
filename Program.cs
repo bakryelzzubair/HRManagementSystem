@@ -1,6 +1,11 @@
 ﻿using HRManagementSystem.Models;
+using HRManagementSystem.Services;
 
-Employee employee = new(1, "abubakr", "ahmed", " ", 5000, DateTime.Parse("2026-07-23"), DateTime.Parse("1950-03-19"));
+Employee employee = new(1, "abubakr", "ahmed", "", 5000, DateTime.Parse("2026-07-23"), DateOnly.Parse("1993-03-19"));
+EmployeePrinter employeePrinter = new();
+HireingRules hireingRules = new();
 
+employeePrinter.Printer(employee);
 
-employee.DisplayEmployeeInfo();
+hireingRules.AgeEligable(employee.Age);
+
